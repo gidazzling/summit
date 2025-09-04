@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Summit Anime Brand Design System */
+
+@layer base {
+  :root {
+    /* Base Colors - Dark Anime Theme */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    
+    /* Surface Colors */
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 95%;
+    
+    /* Brand Colors - Anime Neon Palette */
+    --primary: 320 100% 50%; /* Neon Pink */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --accent: 180 100% 50%; /* Neon Cyan */
+    --accent-foreground: 240 10% 4%;
+    
+    --purple: 270 100% 70%; /* Neon Purple */
+    --purple-foreground: 0 0% 100%;
+    
+    /* UI Colors */
+    --muted: 240 5% 15%;
+    --muted-foreground: 240 5% 65%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 240 10% 15%;
+    --input: 240 10% 12%;
+    --ring: 320 100% 50%;
+    
+    /* Design System Values */
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--purple)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary) / 0.9), hsl(var(--accent) / 0.9));
+    
+    /* Glow Effects */
+    --glow-primary: 0 0 20px hsl(var(--primary) / 0.5);
+    --glow-accent: 0 0 20px hsl(var(--accent) / 0.5);
+    --glow-purple: 0 0 20px hsl(var(--purple) / 0.5);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-rajdhani;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron font-bold;
+  }
+}
+
+@layer components {
+  /* Glow Button Effects */
+  .btn-glow-primary {
+    @apply bg-gradient-to-r from-primary to-purple border-primary;
+    box-shadow: var(--glow-primary);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-glow-primary:hover {
+    box-shadow: var(--glow-primary), 0 0 40px hsl(var(--primary) / 0.8);
+    transform: translateY(-2px);
+  }
+  
+  .btn-glow-accent {
+    @apply bg-gradient-to-r from-accent to-primary border-accent;
+    box-shadow: var(--glow-accent);
+    transition: var(--transition-smooth);
+  }
+  
+  .btn-glow-accent:hover {
+    box-shadow: var(--glow-accent), 0 0 40px hsl(var(--accent) / 0.8);
+    transform: translateY(-2px);
+  }
+  
+  /* Card Glow Effects */
+  .card-glow {
+    @apply bg-card border border-border/50;
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.1);
+    transition: var(--transition-smooth);
+  }
+  
+  .card-glow:hover {
+    box-shadow: 0 8px 40px hsl(var(--primary) / 0.2), var(--glow-primary);
+    transform: translateY(-4px);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Hero Gradient Background */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Animated Glow Animation */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: var(--glow-primary);
+    }
+    to {
+      box-shadow: var(--glow-primary), 0 0 40px hsl(var(--primary) / 0.8);
+    }
+  }
+  
+  /* Pulse Glow Animation */
+  .pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: var(--glow-primary);
+    }
+    50% {
+      box-shadow: var(--glow-primary), 0 0 60px hsl(var(--primary) / 0.9);
+    }
+  }
+}
